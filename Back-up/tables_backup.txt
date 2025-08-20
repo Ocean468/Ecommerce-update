@@ -1,0 +1,94 @@
+create table company(
+company_ID int Auto_Increment primary key,
+company_Name Varchar(20) not null unique
+);
+
+create table Buyer(
+Buyer_ID int Auto_increment primary key,
+Buyer_UserName Varchar(50) not null,
+Buyer_Email Varchar(50) not null,
+Buyer_Psd varchar(15) not null,
+Buyer_Role Varchar(20) not null,
+city varchar(30) not null,
+state varchar(30) not null,
+county varchar(30) not null,
+local_Address varchar(50) not null,
+Buyer_Mob_No varchar(10) not null,
+company_ID int not null,
+foreign key(company_ID) references company(company_ID)
+);
+
+
+CREATE TABLE Category (
+category_ID INT PRIMARY KEY,
+category_Name VARCHAR(20) NOT NULL
+);
+
+-- Sub_Category Table
+CREATE TABLE Sub_Category (
+sub_cat_ID INT PRIMARY KEY,
+sub_cat_Name VARCHAR(20) NOT NULL,
+category_ID INT NOT NULL,
+company_ID INT NOT NULL,
+FOREIGN KEY (company_ID) REFERENCES Company(company_ID),
+FOREIGN KEY (category_ID) REFERENCES Category(category_ID)
+);
+
+-- Product Table
+CREATE TABLE Product (
+product_ID INT AUTO_INCREMENT PRIMARY KEY,
+product_Name VARCHAR(30) NOT NULL,
+product_Info VARCHAR(50) NOT NULL,
+product_Price DOUBLE NOT NULL,
+product_Quantity INT NOT NULL,
+company_ID INT NOT NULL,
+seller_ID INT NOT NULL,
+sub_cat_ID INT NOT NULL,
+FOREIGN KEY (company_ID) REFERENCES Company(company_ID),
+FOREIGN KEY (seller_ID) REFERENCES Seller(seller_ID),
+FOREIGN KEY (sub_cat_ID) REFERENCES Sub_Category(sub_cat_ID)
+);
+
+
+create table Add_Cart(
+cart_Item_ID int primary key,
+cart_Quantity int not null,
+product_ID int not null,
+company_ID int not null,
+foreign key(company_ID) references company(company_ID),
+foreign key (product_ID) references Product(product_ID)
+);
+
+CREATE TABLE Order_Now (
+order_Now_ID INT AUTO_INCREMENT PRIMARY KEY,
+Buyer_ID INT NOT NULL,
+company_ID INT NOT NULL,
+additional_Discount DOUBLE NOT NULL,
+total_Amount DOUBLE NOT NULL,
+FOREIGN KEY (Buyer_ID) REFERENCES Buyer(Buyer_ID),
+FOREIGN KEY (company_ID) REFERENCES Company(company_ID)
+);
+
+
+create table Payment(
+pay_ID int primary key,
+order_Now_ID int not null,
+user_ID int not null,
+company_ID int not null,
+payment_Method Varchar(20) not null,
+transaction_Complete boolean not null,
+foreign key (order_Now_ID) references Order_Now(order_Now_ID),
+foreign key(company_ID) references company(company_ID),
+foreign key (user_ID) references User(user_ID)
+);
+
+-- seller table -- 
+create table Seller(
+seller_ID int Auto_Increment primary key,
+seller_Name varchar(30) not null,
+seller_username varchar(30) not null,
+seller_password varchar(15) not null,
+seller_Mobile_NO varchar(10) not null,
+company_ID int not null,
+foreign key(company_ID) references company(company_ID)
+);
